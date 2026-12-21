@@ -1,5 +1,6 @@
 import torch
-# Po co zeruje sie gradient? Poniewaz backward() dodaj do poprzedniego obliczenia a nie loiczy oddzielnie dlatego modelu uczy sie zle a my nie widzimy bledu 
+# Po co zeruje się gradient? backward() dodaje nowy gradient do starego w x.grad,
+# zamiast go zastąpić. Bez zerowania model uczy się źle, a błędu nie widać.
 x = torch.tensor(2.0, device="mps", requires_grad=True)
 
 # 1. policz f = x² + 3x
