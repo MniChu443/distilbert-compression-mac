@@ -9,7 +9,7 @@ model = AutoModelForSequenceClassification.from_pretrained("distilbert-base-unca
 model.to("mps")
 optymalizator = torch.optim.AdamW(model.parameters(), lr=2e-5)
 
-    
+model.train()
 
 for paczka in loader:
     paczka.to("mps")
