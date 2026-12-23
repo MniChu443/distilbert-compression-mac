@@ -32,3 +32,5 @@ with torch.no_grad():
         poprawne += (odpowiedzi == paczka["labels"]).sum().item()
 
 print("trafność:", poprawne / len(zbiory["dev"]))
+
+torch.save(model.state_dict(), "model.pt")
