@@ -4,7 +4,6 @@ import torch
 from benchmark import trafnosc
 
 
-
 zbiory = get_datasets()
 dane = zbiory["train"].select(range(2000))
 loader = get_loader(dane, shuffle=True)
@@ -15,17 +14,17 @@ model = AutoModelForSequenceClassification.from_pretrained("distilbert-base-unca
 model.to("mps")
 optymalizator = torch.optim.AdamW(model.parameters(), lr=2e-5)
 
-model.train()
+for epoka in range(2):
+    print("epoka:", epoka)
+    model.train()
 
-for paczka in loader:
-    paczka.to("mps")
-    rozpakowanie = model(**paczka)
-    print("loss:", rozpakowanie.loss)
-    optymalizator.zero_grad()
-    rozpakowanie.loss.backward()
-    optymalizator.step()
+    for paczka in loader:
+        paczka.to("mps")
+        rozpakowanie = model(**paczka)
+        print("loss:", rozpakowanie.loss)
+        optymalizator.zero_grad()
+        rozpakowanie.loss.backward()
+        optymalizator.step()
 
-
-
-print("trafność:", trafnosc(model, loader_dev))
+    print("trafność:", trafnosc(model, loader_dev))
 torch.save(model.state_dict(), "model.pt")
