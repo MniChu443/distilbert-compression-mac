@@ -12,14 +12,22 @@ def trafnosc(model, loader):
             poprawne += (odpowiedzi == paczka["labels"]).sum().item()
     return poprawne / len(loader.dataset)
 
+def liczba_parametrow(model):
+    suma = 0
+    for param in model.parameters():
+        suma += param.numel()
+    return suma
+
 if __name__ == "__main__":
             
     model = AutoModelForSequenceClassification.from_pretrained("distilbert-base-uncased", num_labels=2)
     wagi = torch.load("model.pt", map_location="cpu")
 
+    print("liczba parametrów:", liczba_parametrow(model))
+
     print(model.load_state_dict(wagi))
 
     zbiory = get_datasets()
-    loader_dev = get_loader(zbiory["dev"], shuffle=False)
+    loader_val = get_loader(zbiory["validation"], shuffle=False)
 
-    print("trafność:", trafnosc(model, loader_dev))
+    print("trafność:", trafnosc(model, loader_val))
