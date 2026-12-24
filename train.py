@@ -5,7 +5,7 @@ from benchmark import trafnosc
 
 
 zbiory = get_datasets()
-dane = zbiory["train"].select(range(2000))
+dane = zbiory["train"]
 loader = get_loader(dane, shuffle=True)
 loader_dev = get_loader(zbiory["dev"], shuffle=False)
 
@@ -21,16 +21,20 @@ for epoka in range(2):
     model.train()
 
    
-    for paczka in loader:
+    for numer, paczka in enumerate(loader):
         paczka.to("mps")
         rozpakowanie = model(**paczka)
-        print("loss:", rozpakowanie.loss)
+        
+        if numer % 100 == 0:
+            print(numer, "loss:", rozpakowanie.loss.item())
         optymalizator.zero_grad()
         rozpakowanie.loss.backward()
         optymalizator.step()
 
     wynik = trafnosc(model, loader_dev)
+    print(" trafność:", wynik)
     if wynik > najelpsza_trafnosc:
         najelpsza_trafnosc = wynik
         torch.save(model.state_dict(), "model.pt")
-        print("nowa najlepsza trafność:", wynik)
+        print("zapisano model z trafnością:", najelpsza_trafnosc)
+       
