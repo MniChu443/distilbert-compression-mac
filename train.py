@@ -1,6 +1,9 @@
 from transformers import AutoModelForSequenceClassification
 from data import get_datasets, get_loader
 import torch
+from benchmark import trafnosc
+
+
 
 zbiory = get_datasets()
 dane = zbiory["train"].select(range(2000))
@@ -22,15 +25,7 @@ for paczka in loader:
     rozpakowanie.loss.backward()
     optymalizator.step()
 
-model.eval()
-poprawne = 0
 
-with torch.no_grad():
-    for paczka in loader_dev:
-        paczka.to("mps")
-        odpowiedzi = model(**paczka).logits.argmax(dim=1)
-        poprawne += (odpowiedzi == paczka["labels"]).sum().item()
 
-print("trafność:", poprawne / len(zbiory["dev"]))
-
+print("trafność:", trafnosc(model, loader_dev))
 torch.save(model.state_dict(), "model.pt")
