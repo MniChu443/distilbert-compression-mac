@@ -25,7 +25,7 @@ loader_val = get_loader(zbiory["validation"], shuffle=False)
 print("trafność modelu fp32:", trafnosc(model, loader_val))
 print("trafność modelu int8:", trafnosc(model_int8, loader_val))
 
-jedno = zbiory["validation"].select(range(1))
+jedno = zbiory["validation"].select([5])
 loader_jedno = get_loader(jedno, shuffle=False)
 paczka = next(iter(loader_jedno))
 print("czas ms modelu fp32:", czas_ms(model, paczka))

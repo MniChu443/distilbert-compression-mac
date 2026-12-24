@@ -49,7 +49,7 @@ if __name__ == "__main__":
 
     print("trafność:", trafnosc(model, loader_val))
 
-    jedno = zbiory["validation"].select(range(1))
+    jedno = zbiory["validation"].select([5])
     loader_jedno = get_loader(jedno, shuffle=False)
     paczka = next(iter(loader_jedno))
     print("czas ms:", czas_ms(model, paczka))

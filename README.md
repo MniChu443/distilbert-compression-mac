@@ -11,10 +11,10 @@ The baseline model is trained and measured. Quantization, pruning and knowledge 
 
 | Model | Accuracy | Parameters | File size | Latency, 1 sentence |
 |---|---|---|---|---|
-| DistilBERT baseline | 89.4% | 67.0 M | 267.9 MB | 5.5 ms |
+| DistilBERT baseline | 89.4% | 67.0 M | 267.9 MB | 6.1 ms |
 
 - **Accuracy:** measured on the SST-2 validation set (872 sentences).
-- **Latency:** measured on the CPU of a MacBook Air M5 with one 12-token sentence. It is the median of 100 runs after 10 warm-up runs.
+- **Latency:** measured on the CPU of a MacBook Air M5 with one 25-token sentence, a typical length for this set. It is the median of 100 runs after 10 warm-up runs.
 
 ### Why not the dev split?
 
