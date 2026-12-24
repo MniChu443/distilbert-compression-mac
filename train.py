@@ -14,10 +14,13 @@ model = AutoModelForSequenceClassification.from_pretrained("distilbert-base-unca
 model.to("mps")
 optymalizator = torch.optim.AdamW(model.parameters(), lr=2e-5)
 
+najelpsza_trafnosc = 0
+
 for epoka in range(2):
     print("epoka:", epoka)
     model.train()
 
+   
     for paczka in loader:
         paczka.to("mps")
         rozpakowanie = model(**paczka)
@@ -26,5 +29,8 @@ for epoka in range(2):
         rozpakowanie.loss.backward()
         optymalizator.step()
 
-    print("trafność:", trafnosc(model, loader_dev))
-torch.save(model.state_dict(), "model.pt")
+    wynik = trafnosc(model, loader_dev)
+    if wynik > najelpsza_trafnosc:
+        najelpsza_trafnosc = wynik
+        torch.save(model.state_dict(), "model.pt")
+        print("nowa najlepsza trafność:", wynik)
